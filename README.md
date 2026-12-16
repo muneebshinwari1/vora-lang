@@ -15,6 +15,8 @@ writer–critic review loops with durable stage recovery. See [agent graphs](doc
 Local evidence is recorded in [0.5 verification](docs/graphs-0.5-validation.md).
 Native [human approval gates](docs/human-approval.md) now support durable pause,
 inspection, explicit approve/reject decisions and resume under the local operator contract.
+The optional [signed approval tool](docs/signed-approvals.md) verifies Ed25519
+receipts from multiple trusted keys before applying a local decision.
 See the [approval verification report](docs/human-approval-validation.md) for tested behavior and remaining release gates.
 The [November local validation follow-up](docs/local-validation-2026-11.md) records
 Linux packaging and the scoped independent agent review.
