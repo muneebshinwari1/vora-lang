@@ -9,11 +9,14 @@ inline int approval_command(int argc, char** argv) {
     std::map<std::string, std::string> args;
     for (int i = 3; i < argc; i += 2) {
         const std::string key = argv[i];
-        if (inspect || i + 1 >= argc || (key != "--step" && key != "--request" && key != "--decision" && key != "--by" && key != "--reason") ||
+        if (inspect || i + 1 >= argc || (key != "--step" && key != "--request" && key != "--decision" && key != "--by" && key != "--reason" && key != "--expect-state") ||
             !args.emplace(key, argv[i + 1]).second) throw std::runtime_error("Unknown, duplicate or incomplete approval option.");
     }
-    if (!inspect && args.size() != 5) throw std::runtime_error("Decision requires --step, --request, --decision, --by and --reason.");
+    if (!inspect && args.size() != 5 + args.count("--expect-state")) throw std::runtime_error("Decision requires --step, --request, --decision, --by and --reason.");
     StateLock lock(argv[2]);
+    if (args.count("--expect-state") &&
+        read_bounded(argv[2], 8388608) != read_bounded(args.at("--expect-state"), 8388608))
+        throw std::runtime_error("Checkpoint changed after review.");
     auto checkpoint = read_state(argv[2]);
     if (checkpoint.at("format") != "vora-checkpoint" || checkpoint.at("version") != 2 ||
         !checkpoint.at("transaction").is_string() || checkpoint.at("transaction").get<std::string>().empty() ||

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/signed-approvals]
   pull_request:
 
 permissions:
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -51,6 +51,11 @@ jobs:
         run: cmake --build native/build --parallel 2
       - name: Native tests
         run: ctest --test-dir native/build --output-on-failure
+      - name: Signed approval integration
+        run: |
+          python3 -m venv "$RUNNER_TEMP/approval-env"
+          "$RUNNER_TEMP/approval-env/bin/python" -m pip install 'cryptography>=42'
+          "$RUNNER_TEMP/approval-env/bin/python" scripts/test_approval_receipts.py native/dist/vora
       - name: Install and package
         run: |
           cmake --install native/build --prefix native/stage
