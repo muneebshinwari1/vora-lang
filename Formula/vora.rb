@@ -16,7 +16,8 @@ class Vora < Formula
            "-DCURL_INCLUDE_DIR=#{curl.opt_include}",
            "-DCURL_LIBRARY=#{curl.opt_lib}/libcurl.#{extension}"
     system "cmake", "--build", "build", "--parallel", "2"
-    system "ctest", "--test-dir", "build", "--output-on-failure"
+    # Process and loopback fixtures run against the installed CLI in CI.
+    system "ctest", "--test-dir", "build", "--output-on-failure", "-E", "^cli_"
     system "cmake", "--install", "build"
   end
 
