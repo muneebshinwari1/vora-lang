@@ -24,13 +24,15 @@ jobs:
         run: |
           if [ "$RUNNER_OS" = Linux ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
           brew tap muneebshinwari1/vora "$GITHUB_WORKSPACE"
-          if brew commands | rg -q '^trust$'; then brew trust --formula muneebshinwari1/vora/vora; fi
+          if brew commands | grep -x 'trust'; then brew trust --formula muneebshinwari1/vora/vora; fi
           brew install --build-from-source muneebshinwari1/vora/vora
           brew test muneebshinwari1/vora/vora
       - name: Run all protocol fixtures against the Homebrew installation
         shell: bash
         run: |
-          export VORA_TEST_EXE="$(brew --prefix muneebshinwari1/vora/vora)/bin/vora"
+          if [ "$RUNNER_OS" = Linux ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
+          VORA_TEST_EXE="$(brew --prefix muneebshinwari1/vora/vora)/bin/vora"
+          export VORA_TEST_EXE
           "$VORA_TEST_EXE" --help | grep 'Vora 0.5.0 -'
           for fixture in http state tools graphs approval; do
             python3 "native/tests/test_${fixture}_cli.py"
