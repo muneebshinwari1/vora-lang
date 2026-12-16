@@ -21,7 +21,7 @@ output validations but cannot have automatic repair or writer–critic review ru
 
 ## Operator workflow
 
-Use the development executable, not the installed stable version. Choose an
+Use Vora 0.5 or later. Choose an
 existing private local directory for mutable state, outside OneDrive/cloud sync.
 For a model-free walkthrough add `--provider demo` consistently to run/resume.
 
@@ -84,7 +84,7 @@ semantics. Missing/inconsistent approvals, an output without a matching approved
 record, or changed workflow/input/provider/budget identity are rejected.
 Gate source and instruction are included in workflow identity. The 8 MiB total
 checkpoint limit remains; snapshots consume space in addition to normal outputs.
-Version 2 is a development contract and is not readable by stable 0.4. Preserve
+Version 2 requires Vora 0.5 or later. Preserve
 the matching binary, workflow and state backup; start a new job to reconsider a
 rejected decision. Do not edit checkpoint identities or approval fields manually.
 

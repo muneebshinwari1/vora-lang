@@ -81,7 +81,7 @@ branches serialize checkpoint mutations under the call/state mutex.
 Missing, malformed, orphaned or inconsistent stage state is rejected before new
 calls. Plain 0.4 workflows keep their original identity and archived version-1
 fixtures remain testable. 0.4 cannot read workflows using the new syntax; retain
-the development binary and state backups for rollback. State is private plaintext,
+the matching binary and state backups for rollback. State is private plaintext,
 limited to 8 MiB including all stages/outputs; large graphs can fail this bound.
 Keep mutable state on private local storage outside cloud-sync directories.
 
@@ -93,7 +93,7 @@ outputs/call reservations and cannot preserve intermediate review stages.
 
 ## Run locally
 
-Build the development source using the normal CMake instructions. With its native
+Build the 0.5 source using the normal CMake instructions. With its native
 binary (on Windows, use `native/dist/vora.exe` after a default build):
 
 On Windows, `native/Run-Graph-Demo.ps1` runs a parallel model-free example. Add
@@ -122,7 +122,7 @@ forced cancellation of arbitrary embedded providers.
 
 ## Further milestones
 
-### Offline trace inspector (local development)
+### Offline trace inspector
 
 Run `python scripts/trace_viewer.py TRACE.json VIEW.html`, then open VIEW.html in
 a browser. Python is export tooling only. The generated file is self-contained,
