@@ -96,3 +96,14 @@ A trusted executor must restrict access to raw decide, checkpoints and policy.
 The separate hosted approval service and replay ledger in the design document
 remain future work. Run `python scripts/test_approval_oidc.py` for synthetic
 protocol tests. Verify a real allowed and denied account before deployment.
+
+## Executor login validation
+
+Local testing on Windows used a disposable Dex v2.42.0 Docker container,
+in-memory storage, a temporary TLS certificate trusted only by the test process
+and a generated test account. An automated form client followed the real
+authorization redirect to the loopback listener. Discovery, code exchange,
+S256 PKCE, RS256 verification against Dex JWKS and the allowed subject passed.
+A second login with a mismatched allowlist was denied. The container and
+temporary credentials were removed. No company tenant was used. This exercise
+covered the login function separately from native signed-decision tests.
