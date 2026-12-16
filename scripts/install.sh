@@ -1,10 +1,11 @@
 #!/bin/sh
 # Install the fixed, checksum-verified release without root privileges.
 set -eu
-version=0.4.0
+version=0.5.0
 case "$(uname -s):$(uname -m)" in
-  Linux:x86_64) asset=vora-Linux-X64.tar.gz; hash=633499c3c921ff34f98e6edeec63b6d4a1f4f3af92cd63b127a0134393bf58bb ;;
-  Darwin:arm64) asset=vora-macOS-ARM64.tar.gz; hash=5d1d005c05193f22c13f4a0587f2ef4576f1dd6ea5559371e41c81925028361a ;;
+  Linux:x86_64) asset=vora-Linux-X64.tar.gz; hash=857b25a3c2e9400e38d3db72094e8f8e5178b11734986b541b3e5661f6593fcb ;;
+  Darwin:x86_64) asset=vora-macOS-X64.tar.gz; hash=65d28b5e647ba3087dc0413e1d527ef3a342c2ccea69fc5cc50f0290009dbd38 ;;
+  Darwin:arm64) asset=vora-macOS-ARM64.tar.gz; hash=8b894aed158a9194e2922859b250c66a45aba85c8abd66f1c92f6bfb8fa68c9e ;;
   *) echo 'No prebuilt archive for this platform. Use the Homebrew source formula or build with CMake.' >&2; exit 1 ;;
 esac
 prefix=${VORA_INSTALL_DIR:-"$HOME/.local/share/vora/$version"}

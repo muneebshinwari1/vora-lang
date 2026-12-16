@@ -1,6 +1,6 @@
 # Install Vora
 
-Vora 0.4.0 supports reviewed, trusted local workflows. These channels install the
+Vora 0.5.0 supports reviewed, trusted local workflows. These channels install the
 native engine; model weights and model servers are separate. No paid API key is
 needed. The older Python prototype is not an install dependency.
 
@@ -39,13 +39,13 @@ and runs native tests. It supports the architectures supported by your compiler
 and Homebrew. This is a custom tap, not homebrew/core. Use `brew upgrade vora`
 after a manifest update or `brew uninstall vora` to remove it.
 
-## Direct Linux x64 / macOS ARM64 installer
+## Direct Linux x64 / macOS Intel and ARM64 installer
 
 From a checked-out repository, review and run:
 
 ```sh
 sh scripts/install.sh
-export PATH="$HOME/.local/share/vora/0.4.0/bin:$PATH"
+export PATH="$HOME/.local/share/vora/0.5.0/bin:$PATH"
 vora --help
 ```
 
@@ -62,17 +62,17 @@ unless you explicitly choose to put it there.
 
 ## Docker / GitHub Packages
 
-Stable images use the immutable `v0.4.0` tag and require successful release CI.
+Stable images use the immutable `v0.5.0` tag and require successful release CI.
 Development images are published only after all main-branch CI jobs pass.
 `dev` follows the latest tested development commit; pin the `sha-COMMIT` tag or
 image digest for reproducible runs. The images support Linux amd64 and arm64.
 Docker Desktop runs these Linux images on Windows/macOS.
 
 ```sh
-docker pull ghcr.io/muneebshinwari1/vora-lang:v0.4.0
-docker run --rm --network none ghcr.io/muneebshinwari1/vora-lang:v0.4.0 --help
-docker run --rm --network none ghcr.io/muneebshinwari1/vora-lang:v0.4.0 run /opt/vora/share/vora/examples/quickstart-fast.vora --provider demo --input "Hello developers"
-docker run --rm --network none -v "$PWD:/workspace:ro" ghcr.io/muneebshinwari1/vora-lang:v0.4.0 run /opt/vora/share/vora/examples/file-stats.vora --input README.md --workspace /workspace --allow-tools read_file,text_stats
+docker pull ghcr.io/muneebshinwari1/vora-lang:v0.5.0
+docker run --rm --network none ghcr.io/muneebshinwari1/vora-lang:v0.5.0 --help
+docker run --rm --network none ghcr.io/muneebshinwari1/vora-lang:v0.5.0 run /opt/vora/share/vora/examples/quickstart-fast.vora --provider demo --input "Hello developers"
+docker run --rm --network none -v "$PWD:/workspace:ro" ghcr.io/muneebshinwari1/vora-lang:v0.5.0 run /opt/vora/share/vora/examples/file-stats.vora --input README.md --workspace /workspace --allow-tools read_file,text_stats
 ```
 
 In PowerShell use `${PWD}` for the mounted current directory. Containers run as
@@ -89,7 +89,7 @@ model server on port 18080, use `--network host` on Linux, or enable host
 networking on Docker Desktop 4.34+ before using that option:
 
 ```sh
-docker run --rm --network host ghcr.io/muneebshinwari1/vora-lang:v0.4.0 run /opt/vora/share/vora/examples/quickstart-fast.vora --input "Write a welcome message"
+docker run --rm --network host ghcr.io/muneebshinwari1/vora-lang:v0.5.0 run /opt/vora/share/vora/examples/quickstart-fast.vora --input "Write a welcome message"
 ```
 
 Alternatively share a local model container's network namespace using

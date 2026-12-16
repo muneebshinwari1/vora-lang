@@ -21,7 +21,7 @@ See the [approval verification report](docs/human-approval-validation.md) for te
 The [November local validation follow-up](docs/local-validation-2026-11.md) records
 Linux packaging and the scoped independent agent review.
 OIDC is optional. The signed approval helper is distributed in the source tree.
-Check the installed version with `vora --help` during the release rollout.
+Check the installed version with `vora --help`.
 
 ## An agent workflow in eight lines
 
@@ -45,7 +45,7 @@ Windows Scoop, macOS/Linux Homebrew, checksum-verified direct archives and
 multi-platform Docker images on GitHub Packages.
 
 ```sh
-docker run --rm --network none ghcr.io/muneebshinwari1/vora-lang:v0.4.0 run /opt/vora/share/vora/examples/quickstart-fast.vora --provider demo --input "Hello developers"
+docker run --rm --network none ghcr.io/muneebshinwari1/vora-lang:v0.5.0 run /opt/vora/share/vora/examples/quickstart-fast.vora --provider demo --input "Hello developers"
 ```
 
 To build from source:
