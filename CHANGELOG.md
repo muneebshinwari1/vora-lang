@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0-dev — unreleased
+## 0.5.0
 
 - Add a reproducible Docker sanitizer build stage and Debian-compatible safe
   archive verification; record Linux packaging and scoped agent review evidence.
@@ -19,7 +19,8 @@
 - Retain bounded parallel DAG scheduling and test overlapping reviewed branches/joins.
 - Add graph examples, native/HTTP fixtures and graph deployment/migration documentation.
 - Support a separate native binary output directory for isolated development builds.
-- Leave public 0.4 installers, release assets and container tags unchanged.
+- Add optional signed approvals and OIDC executor login to the source tools.
+- Verify Intel and Apple Silicon Mac packages alongside Windows and Linux x64.
 
 ## 0.4.0 - 2026-10-03
 

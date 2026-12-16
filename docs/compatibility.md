@@ -35,17 +35,17 @@ Do not overwrite an in-flight writer or edit a persisted call budget. Check the
 workflow with the selected version, then resume only a matching checkpoint.
 Atomic write does not imply exactly-once model calls or power-loss guarantees.
 
-## Local 0.5 development
+## Native 0.5 patch contract
 
 Plain 0.4 workflow identities and version-1 archived fixtures are retained.
-Conditional syntax and review directives require the development 0.5 engine.
+Conditional syntax and review directives require the native 0.5 engine.
 Their identity includes routing and round limits; reviewed outputs require
 consistent graph-stage checkpoint state. See [agent graphs](agent-graphs.md).
-0.4 cannot parse these workflows. Preserve the matching development binary and
+0.4 cannot parse these workflows. Preserve the matching binary and
 backups for recovery; do not copy loop state into a 0.4 job or edit its identity.
-Public installers continue to target 0.4.0 until a separate tested release.
+0.5.x patches preserve the documented graph grammar, CLI and checkpoint formats subject to the security exceptions above.
 
 Workflows containing human approval gates use checkpoint version 2, with approval
 records bound to saved source values and gate identity. Plain 0.4/0.5 workflows
-continue to use version 1. Version 2 is development-only: retain matching binaries
+continue to use version 1. Version 2 requires 0.5. Retain matching binaries
 and backups and do not downgrade/rewrite its records. See [human approval](human-approval.md).

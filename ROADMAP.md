@@ -15,7 +15,7 @@ Vora is an experimental native agent-workflow language. These priorities are not
 - Parallel branch/join examples, graph traces and crash/failure regressions.
 - Durable local human approvals with explicit decisions and restart recovery.
 - Offline HTML trace inspection with search/event filters.
-- Local development only; public distribution stays on stable 0.4.0 until promotion.
+- Ship native graphs and approvals with the 0.5 release.
 
 ## Next priorities
 

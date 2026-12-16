@@ -4,9 +4,9 @@ param(
     [string]$Task = 'Write exactly one short sentence saying Vora workflows require review before use.'
 )
 $ErrorActionPreference = 'Stop'
-if (!(Test-Path -LiteralPath $Executable -PathType Leaf)) { throw 'Build the 0.5 development engine first, or pass -Executable with its path.' }
+if (!(Test-Path -LiteralPath $Executable -PathType Leaf)) { throw 'Build the 0.5 engine first, or pass -Executable with its path.' }
 $version = & $Executable --help
-if ($LASTEXITCODE -ne 0 -or $version[0] -notmatch '^Vora 0\.5\.0-dev') { throw 'This demo requires the separate 0.5 development engine.' }
+if ($LASTEXITCODE -ne 0 -or $version[0] -notmatch '^Vora 0\.5\.0 ') { throw 'This demo requires the separate 0.5 engine.' }
 if (!$RealModel) {
     $workflow = Join-Path $PSScriptRoot 'examples/parallel-research.vora'
     & $Executable plan $workflow

@@ -1,4 +1,4 @@
-# Vora Language Specification 0.5 (local development)
+# Vora Language Specification 0.5
 
 Vora is a small declarative language for bounded agent workflows. A program names
 agents, connects them as an acyclic graph, and declares output checks. The native
@@ -65,7 +65,7 @@ checked again. A failed check after the repair budget is a workflow error.
 The result is the returned step's final text. A trace records agent calls,
 retries, validation events, repair calls, tool events, and their ordering.
 
-## Native graph extensions (0.5 development)
+## Native graph extensions (0.5)
 
 A conditional call requires an agent, a critique-validated condition step and a
 fallback step. Condition/fallback and prompt references define ordinary acyclic
@@ -80,7 +80,7 @@ previous draft/critique to the original writer prompt for the next round. Exhaus
 fails closed. Calls, retries and repairs share the global budget. Completed stages
 are durable under the CLI graph checkpoint contract; unfinished calls can repeat
 with previously reserved budget retained. See [full graph semantics and recovery](docs/agent-graphs.md).
-These are native-only development extensions; the stable 0.4 grammar excludes them.
+These are native extensions; the stable 0.4 grammar excludes them.
 
 An approval node names a source step and literal operator instruction. It costs
 zero calls and returns the exact saved source only after explicit local approval.

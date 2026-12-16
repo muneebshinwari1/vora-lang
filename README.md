@@ -6,11 +6,11 @@ Write compact declarative workflows for local AI agent orchestration. Vora valid
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-**Native 0.4.0 supports reviewed, trusted local workflows.** Windows, Linux and macOS are covered by CI. The native runtime needs no Python interpreter. Python is development test tooling and powers the [older prototype](PYTHON_PROTOTYPE.md).
+**Native 0.5.0 supports reviewed, trusted local workflows.** Windows, Linux and macOS are covered by CI. The native runtime needs no Python interpreter. Python is development test tooling and powers the [older prototype](PYTHON_PROTOTYPE.md).
 
-Production hardening is tracked against an explicit [deployment contract and release gates](docs/production-readiness.md). The [0.4 compatibility contract](docs/compatibility.md) defines upgrade and rollback behavior. Release promotion requires recorded load and package verification.
+Production hardening is tracked against an explicit [deployment contract and release gates](docs/production-readiness.md). The [compatibility contract](docs/compatibility.md) defines upgrade and rollback behavior. Release promotion requires recorded load and package verification.
 
-**Unreleased 0.5 development:** the native source adds conditional calls and bounded
+**Native 0.5:** the native source adds conditional calls and bounded
 writer–critic review loops with durable stage recovery. See [agent graphs](docs/agent-graphs.md).
 Local evidence is recorded in [0.5 verification](docs/graphs-0.5-validation.md).
 Native [human approval gates](docs/human-approval.md) now support durable pause,
@@ -20,8 +20,8 @@ receipts from multiple trusted keys before applying a local decision.
 See the [approval verification report](docs/human-approval-validation.md) for tested behavior and remaining release gates.
 The [November local validation follow-up](docs/local-validation-2026-11.md) records
 Linux packaging and the scoped independent agent review.
-The published installers and Docker command below still install stable 0.4.0;
-they do not include the unreleased development features.
+OIDC is optional. The signed approval helper is distributed in the source tree.
+Check the installed version with `vora --help` during the release rollout.
 
 ## An agent workflow in eight lines
 

@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix='vora-package-') as tmp:
         r=subprocess.run([str(exe),*map(str,args)],capture_output=True,text=True,timeout=30,cwd=tmp)
         if r.returncode!=expected:raise RuntimeError(r.stderr)
         return r
-    if 'Vora 0.5.0-dev -' not in cli('--help').stdout:raise RuntimeError('Wrong package version')
+    if 'Vora 0.5.0 -' not in cli('--help').stdout:raise RuntimeError('Wrong package version')
     example=installed/'share/vora/examples/quickstart-fast.vora'
     cli('check',example);cli('plan',example)
     for name in ('bounded-review.vora','conditional-edit.vora','parallel-research.vora','human-approval.vora'):
