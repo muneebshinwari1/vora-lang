@@ -54,7 +54,8 @@ jobs:
       - name: Signed approval integration
         run: |
           python3 -m venv "$RUNNER_TEMP/approval-env"
-          "$RUNNER_TEMP/approval-env/bin/python" -m pip install 'cryptography>=42'
+          "$RUNNER_TEMP/approval-env/bin/python" -m pip install -r scripts/requirements-oidc.txt
+          "$RUNNER_TEMP/approval-env/bin/python" scripts/test_approval_oidc.py
           "$RUNNER_TEMP/approval-env/bin/python" scripts/test_approval_receipts.py native/dist/vora
       - name: Install and package
         run: |
