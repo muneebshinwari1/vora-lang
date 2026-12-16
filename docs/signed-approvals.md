@@ -56,3 +56,43 @@ previous pending snapshot permits reuse of matching receipts. There is no
 external replay ledger, expiry, OIDC login or hosted authorization service.
 Use trusted local files and protect temporary storage. No network is needed
 for signing or verification after installing dependencies.
+## Require an OIDC login for the executor
+
+Install the optional dependencies in the helper's virtual environment with
+`python -m pip install -r scripts/requirements-oidc.txt`. Register a native
+public client for authorization code with S256 PKCE, without a client secret.
+Register exactly `http://127.0.0.1:18642/callback`. The issuer must provide
+HTTPS discovery, authorization, token and JWKS endpoints, plus RS256 ID tokens
+with a key ID and a single audience. Use the issuer's exact URL.
+
+Add this property to the trusted policy alongside keys and threshold.
+
+```json
+{
+  "oidc": {
+    "issuer": "https://id.example.org/tenant",
+    "client_id": "registered-public-client-id",
+    "subjects": ["approved-operator-subject"]
+  }
+}
+```
+
+Replace every example value. Restrict policy writes to administrators and keep
+one policy per workflow scope. Use stable subject identifiers from the issuer.
+An empty or invalid OIDC block fails closed. Omitting the entire property keeps
+offline operation. The executor must control which policy file is used.
+
+After signature verification, apply opens the system browser for a fresh code
+exchange. Existing provider sessions may allow single sign-on. The helper checks
+state, nonce, issuer, audience, signature, token times and the subject allowlist.
+It uses one local callback and waits up to 120 seconds. No client secret is
+needed. No tokens are written to the receipts or checkpoint. The operator label
+contains a SHA-256 digest of the JSON issuer/subject pair and a shortened hash
+of the sorted signer list. Retain receipts for signer attribution.
+
+This authenticates the person running apply, independently of the signing keys.
+It does not prove each remote signer logged in. Verify only checks signatures.
+A trusted executor must restrict access to raw decide, checkpoints and policy.
+The separate hosted approval service and replay ledger in the design document
+remain future work. Run `python scripts/test_approval_oidc.py` for synthetic
+protocol tests. Verify a real allowed and denied account before deployment.

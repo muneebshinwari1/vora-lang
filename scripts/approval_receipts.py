@@ -97,10 +97,20 @@ def main():
             out.write(encode(dict(claim=claim, signer=args.signer,
                                   signature=base64.b64encode(signature).decode())))
         return
-    claim, names = verify(state, json.loads(read(args.policy)),
+    policy = json.loads(read(args.policy))
+    claim, names = verify(state, policy,
                           [json.loads(read(path)) for path in args.receipts])
     print(json.dumps(dict(verified=names, claim=claim)), flush=True)
     if args.action == "apply":
+        if "oidc" in policy:
+            try:
+                from approval_oidc import login
+                subject = login(policy["oidc"])
+            except Exception:
+                sys.exit("OIDC login or authorization failed. No decision applied.")
+            operator = hashlib.sha256(encode([policy["oidc"]["issuer"], subject])).hexdigest()
+            names = "oidc_" + operator + "_" + hashlib.sha256(names.encode()).hexdigest()[:32]
+            print(json.dumps(dict(operator=names)), flush=True)
         with tempfile.TemporaryDirectory() as tmp:
             snapshot = Path(tmp) / "snapshot.json"
             snapshot.write_bytes(raw)

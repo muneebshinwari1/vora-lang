@@ -52,6 +52,10 @@ with tempfile.TemporaryDirectory() as tmp:
     (folder / "bad").write_text(json.dumps(receipt))
     run(*apply, "alice.json", "bad", code=1)
     assert (folder / "state").read_bytes() == original
+    policy.write_text(json.dumps(dict(threshold=2, keys=keys, oidc={})))
+    run(*valid, code=1)
+    assert (folder / "state").read_bytes() == original
+    policy.write_text(json.dumps(dict(threshold=2, keys=keys)))
     run(*valid)
     assert json.loads((folder / "state").read_bytes())["approvals"]["approved"]["by"] == "alice+bob"
     run(*valid, code=1)
