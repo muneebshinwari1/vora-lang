@@ -65,7 +65,7 @@ checked again. A failed check after the repair budget is a workflow error.
 The result is the returned step's final text. A trace records agent calls,
 retries, validation events, repair calls, tool events, and their ordering.
 
-## Native graph extensions (0.5 development)
+## Native graph extensions (0.5)
 
 A conditional call requires an agent, a critique-validated condition step and a
 fallback step. Condition/fallback and prompt references define ordinary acyclic

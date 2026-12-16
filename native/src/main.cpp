@@ -36,7 +36,7 @@ int main(int argc, char** argv) {
     bool trace_path_validated = false;
     try {
         if (argc < 2 || std::string(argv[1]) == "--help") {
-            std::cout << "Vora 0.5.0-dev - native C++ agent workflow engine\n"
+            std::cout << "Vora 0.5.0 - native C++ agent workflow engine\n"
                       << "vora check FILE\nvora plan FILE [--mermaid]\n"
                       << "vora approvals CHECKPOINT.json\n"
                       << "vora decide CHECKPOINT.json --step NAME --request ID --decision approve|reject --by NAME --reason TEXT\n"

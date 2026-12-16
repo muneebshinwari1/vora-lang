@@ -1,6 +1,6 @@
 # Production readiness
 
-Native 0.4.0 is governed by the trusted local deployment contract below and the
+Native 0.5.0 is governed by the trusted local deployment contract below and the
 [patch compatibility policy](compatibility.md). Promotion requires the recorded
 checks below for a specific commit and package. A green test suite alone does
 not establish readiness for a new deployment or model.

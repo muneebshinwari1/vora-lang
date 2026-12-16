@@ -1,8 +1,7 @@
-# Vora Native 0.5 development — C++ agent workflow engine
+# Vora Native 0.5 — C++ agent workflow engine
 
 The working source adds [conditional calls and bounded review graphs](../docs/agent-graphs.md).
-Published stable packages remain 0.4.0. Use a separate build/state directory for
-development; 0.5 features have not been promoted to production support.
+Use separate state directories when migrating from 0.4.
 
 [Human approval gates](../docs/human-approval.md) add durable pause, operator
 inspection/decisions and recovery. Approval workflows require a checkpoint and

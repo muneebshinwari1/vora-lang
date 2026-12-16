@@ -1,8 +1,7 @@
-# Durable human approval — native 0.5 development
+# Durable human approval — native 0.5
 
 An approval gate pauses execution for a local operator to review a saved step
-output. It is independent of model verdicts. This feature is local development;
-published 0.4 packages do not implement it.
+output. It is independent of model verdicts. Available from 0.5. OIDC is optional and applies only to the separate signed approval helper.
 
 ```text
 workflow HumanApproval(input):

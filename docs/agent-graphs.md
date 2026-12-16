@@ -1,7 +1,6 @@
-# Native 0.5 development: reliable agent graphs
+# Native 0.5: reliable agent graphs
 
-This is a local development milestone. Published packages and the supported stable
-release remain 0.4.0. These extensions apply to the native engine; the historical
+These extensions apply to the native engine; the historical
 Python prototype does not implement them. Use separate state paths for development.
 
 ## Independent agents and joins

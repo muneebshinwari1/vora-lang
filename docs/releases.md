@@ -1,14 +1,12 @@
 # Native release procedure
 
-## Local 0.5 development hold
+## Native 0.5 promotion
 
-The 0.5 graph milestone is developed locally with its code, examples, tests and
-documentation. Public distribution manifests remain pinned to stable 0.4.0.
-No push, tag, GitHub release or package publication is part of this local phase.
-After the maintainer explicitly requests promotion, review the accumulated changes,
-run exact-candidate cross-platform/sanitizer and deployment gates, and publish a
-development prerelease before considering stable 0.5 support. Never repoint 0.4
-assets or hashes to an unreleased development binary.
+Start with a tested development preview. Publish the candidate archives from
+one successful main CI run as a prerelease. Verify checksums and the real model
+load report before promoting those same assets to stable. Update the pinned
+installers after the artifacts are available. Keep historical versions intact.
+OIDC remains optional and requires separate provider configuration.
 
 ## Historical development previews
 
