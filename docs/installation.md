@@ -4,6 +4,25 @@ Vora 0.5.0 supports reviewed, trusted local workflows. These channels install th
 native engine; model weights and model servers are separate. No paid API key is
 needed. The older Python prototype is not an install dependency.
 
+## Verify a downloaded archive
+
+Download your platform archive and `SHA256SUMS.txt` from the
+[0.5.0 release](https://github.com/muneebshinwari1/vora-lang/releases/tag/v0.5.0).
+Run the matching command in the download directory and compare the full digest
+with the line for that filename. Stop if it differs.
+
+| Platform | Command |
+| --- | --- |
+| Windows x64 (PowerShell) | `Get-FileHash .\vora-Windows-X64.zip -Algorithm SHA256` |
+| Linux x64 | `sha256sum vora-Linux-X64.tar.gz` |
+| macOS Intel | `shasum -a 256 vora-macOS-X64.tar.gz` |
+| macOS Apple Silicon | `shasum -a 256 vora-macOS-ARM64.tar.gz` |
+
+Extract into a new directory. From the extracted folder containing `bin` and
+`share`, run `./bin/vora --help` or `.\bin\vora.exe --help` on Windows.
+The first line should identify Vora 0.5.0. Run the [offline walkthrough](README.md)
+before configuring a model.
+
 ## Windows x64: Scoop
 
 With [Scoop](https://scoop.sh) installed:
@@ -50,10 +69,10 @@ vora --help
 ```
 
 It verifies an embedded SHA256 before extracting, checks the installed engine,
-and refuses existing destinations. Set `VORA_INSTALL_DIR` to an empty custom
-directory. It does not change your shell profile or require sudo. Linux archives
+and refuses existing destinations. Set `VORA_INSTALL_DIR` to a new directory path that
+does not already exist. It does not change your shell profile or require sudo. Linux archives
 require glibc 2.38+, GLIBCXX 3.4.32+ and libcurl.so.4. The macOS ARM64 archive
-requires macOS 26+. Use Homebrew or build from source for other supported systems.
+requires macOS 26+. The Intel x64 archive targets macOS 15 or later. Use Homebrew or build from source for other supported systems.
 macOS binaries are unsigned and
 not notarized. Do not bypass OS warnings for an unverified download.
 To uninstall, remove only the installation directory you chose and its PATH

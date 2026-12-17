@@ -1,8 +1,9 @@
-# Native 0.4 compatibility contract
+# Native 0.5 compatibility and migration from 0.4
 
-This contract applies to native engine 0.4.x, not the historical Python prototype.
-The reviewed grammar is SPEC.md; the public CLI is the documented check, plan and
-run interface. Patch releases preserve valid reviewed 0.4.0 workflows, flags,
+This contract covers native 0.5.x. The Python prototype has a separate interface.
+The grammar is defined in [SPEC.md](../SPEC.md). The public CLI includes
+`check`, `plan`, `run`, `approvals` and `decide`.
+Patch releases preserve valid reviewed 0.5.0 workflows, flags,
 JSON result fields and version-1 memory/checkpoint semantics. Security fixes may
 reject unsafe inputs previously accepted; release notes must identify these.
 New minor versions may break compatibility only with migration/rollback notes.

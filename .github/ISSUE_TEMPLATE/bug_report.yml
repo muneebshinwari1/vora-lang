@@ -25,7 +25,7 @@ body:
     id: commit
     attributes:
       label: Vora version or commit
-      placeholder: 0.3.0 or a42f9be
+      placeholder: 0.5.0 or a commit SHA
     validations:
       required: true
   - type: input

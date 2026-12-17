@@ -2,15 +2,15 @@
 
 ## Supported version
 
-Security fixes target the latest native 0.4.x release and `main`. Earlier
+Security reports are welcome for native 0.5.x, 0.4.x and `main`.
+Include the exact affected version so maintainers can assess backports. Earlier
 previews and the historical Python prototype do not have a supported stable
-release line. Native 0.4.x supports reviewed trusted local workflows under the
+release line. Native 0.5.x supports reviewed trusted local workflows under the
 [deployment contract](docs/production-readiness.md).
 
 ## Reporting a vulnerability
 
-Please use GitHub's private vulnerability reporting feature for this
-repository. Do not include secrets, private prompts, model outputs, or personal
+[Report a vulnerability privately on GitHub](https://github.com/muneebshinwari1/vora-lang/security/advisories/new). Do not include secrets, private prompts, model outputs, or personal
 data in a public issue.
 
 Include the affected commit, platform, reproduction steps, impact, and any
@@ -41,6 +41,15 @@ Tool implementations, host capability grants and local state files are trusted.
 - Bind checkpoint reuse to workflow, input, provider and tool configuration.
 
 These are review expectations, not a claim that a security audit proves them.
+
+## Approvals
+
+The native `--by` label is self-reported. A checkpoint writer can change stored
+decisions. Keep policies, keys and checkpoints under separate access controls.
+The [optional helper](https://github.com/muneebshinwari1/vora-lang/blob/main/docs/signed-approvals.md)
+verifies signing keys. OIDC authenticates the executor applying receipts when
+configured. Direct native decisions do not enforce either policy. Report any
+unexpected acceptance of invalid signatures or unauthorized OIDC subjects privately.
 
 ## Documented limitations
 

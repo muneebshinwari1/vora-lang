@@ -1,8 +1,8 @@
 # Signed approvals for local workflows
 
-Use the optional Python helper with a trusted executor and a source build of
-Vora that supports `decide --expect-state`. The native runtime still runs
-without Python. Install the helper dependency in a private virtual environment
+Use the optional Python helper with a trusted executor and a Vora 0.5 binary
+that supports `decide --expect-state`. The native runtime still runs
+without Python. Run these commands from the matching source checkout. Install the helper dependency in a private virtual environment
 with `python -m pip install "cryptography>=42"` (Python 3.10+).
 
 The executor controls the checkpoint, executable, helper and policy. Reviewers
