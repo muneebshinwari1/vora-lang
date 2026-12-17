@@ -1,4 +1,4 @@
-# Controlled tools in Vora 0.4
+# Controlled tools in Vora 0.5
 
 Tool declarations and calls are part of the native language. A host grants named
 builtins explicitly; the model cannot add tools or run arbitrary commands.

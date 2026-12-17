@@ -43,7 +43,7 @@ validation checks structure and specified text, not factual truth.
    Tool workspaces must not be writable by untrusted users during execution.
 4. Set workers, max calls, HTTP timeout and an outer process deadline appropriate
    to the workload. Test peak concurrent runs against your actual model server.
-5. Consume a result only after exit code zero. A failed run may retain a previous
+5. Exit 2 means a [human decision](human-approval.md) is pending. Inspect the checkpoint before resuming. Consume a result only after exit code zero. A failed run may retain a previous
    result. Use a distinct result path per job and correlate with its trace run ID.
 6. On model/network failure, inspect the trace and resume the matching checkpoint
    only after resolving the fault. Resume retains consumed calls. Exhausted or
@@ -52,8 +52,8 @@ validation checks structure and specified text, not factual truth.
    On disk/flush failure, inspect the checkpoint before resuming. An error after
    rename can leave the new file in place with uncertain directory durability.
 8. Back up private state according to your retention policy. Roll back by using
-   the prior tested package and compatible state. This preview introduces an HTTP
-   timeout identity field, so old preview checkpoints must start a new run.
+   the prior tested package and compatible state. For preview checkpoints missing the HTTP timeout
+   identity field, follow the [rollback guide](compatibility.md).
 
 Example from the repository root, with a running local server:
 

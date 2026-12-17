@@ -15,7 +15,7 @@ The workflow engine is compiled C++17 in `dist/vora.exe`. The model is served by
 
 The default fast demo uses Qwen3 0.6B. **Double-click `Run Vora Review.cmd` for the experimental Qwen3 1.7B review mode.** Both display the draft, critic feedback and final draft separately. Review mode requests structured critique and stops dependent steps if that critique is malformed. It uses more CPU time and can still miss errors or invent claims; it has not met the quality promotion gate. See the [six-case comparison and remediation results](docs/quality-comparison.md).
 
-Five explicitly granted builtins support workspace reads and text/JSON processing; see [tools](docs/tools.md). There is no web search or shell execution. Running either local model uses local CPU/RAM, with no API key or paid API call. Python is used only for development tests.
+Five explicitly granted builtins support workspace reads and text/JSON processing; see [tools](docs/tools.md). There is no web search or shell execution. Running either local model uses local CPU/RAM, with no API key or paid API call. Python is optional for tests, the trace viewer and signed approval helpers.
 
 ## Your eight-line workflow
 

@@ -1,6 +1,6 @@
 # Contributing to Vora
 
-Vora is an experimental agent-workflow language with a native C++ engine and an
+Vora is an agent-workflow language with a native C++ engine and an
 older Python reference prototype. Small, focused pull requests are welcome.
 
 By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -42,9 +42,6 @@ On Windows with Visual Studio 2022 C++ Build Tools and CMake:
 
 ```powershell
 ./native/build.ps1
-python ./native/tests/test_http_cli.py
-python ./native/tests/test_state_cli.py
-python ./native/tests/test_tools_cli.py
 ```
 
 On Linux/macOS with CMake, a C++17 compiler and libcurl development files:
@@ -53,9 +50,6 @@ On Linux/macOS with CMake, a C++17 compiler and libcurl development files:
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
 cmake --build native/build --parallel 2
 ctest --test-dir native/build --output-on-failure
-python3 native/tests/test_http_cli.py
-python3 native/tests/test_state_cli.py
-python3 native/tests/test_tools_cli.py
 ```
 
 Ubuntu needs `build-essential cmake libcurl4-openssl-dev`; macOS needs Xcode
@@ -63,8 +57,24 @@ command-line tools and CMake. For distribution changes, test installation into
 a temporary prefix and run `cpack -C Release` from `native/build`. See the
 [release procedure](docs/releases.md).
 
-Python is used by HTTP, persistence and tool CLI fixture tests; the native executable and local
-launcher do not require Python at runtime.
+Install Python before configuring CMake to include all five CLI suites
+(HTTP, state, tools, graphs and approvals). CTest then lists 13 groups with
+`ctest --test-dir native/build -C Release -N`. Without Python, eight native
+groups run. Windows build.ps1 already runs CTest.
+
+### Optional approval helpers
+
+In a Python 3.10+ virtual environment, run the following from the repository
+root. On Windows use `native/dist/vora.exe` as the last argument.
+
+```sh
+python -m pip install -r scripts/requirements-oidc.txt
+python scripts/test_approval_oidc.py
+python scripts/test_approval_receipts.py native/dist/vora
+```
+
+These tests use local fixtures and disposable keys. Never include a real
+token, private key or checkpoint in a pull request.
 
 ### Python prototype
 

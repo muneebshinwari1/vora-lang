@@ -1,6 +1,6 @@
 # Vora roadmap
 
-Vora is an experimental native agent-workflow language. These priorities are not delivery dates or compatibility guarantees.
+Vora 0.5.0 is the current stable native release. These priorities are not delivery dates or compatibility guarantees.
 
 ## Implemented on the 0.4 development line
 
@@ -8,21 +8,21 @@ Vora is an experimental native agent-workflow language. These priorities are not
 - CMake installation and engine packages.
 - Bounded agent memory, checkpoint/resume and controlled tool steps.
 
-## Local 0.5 milestone
+## Released in 0.5.0
 
 - Conditional agent calls on structurally validated keep/revise verdicts.
 - Bounded writer–critic loops, shared budgets and durable completed-stage recovery.
 - Parallel branch/join examples, graph traces and crash/failure regressions.
 - Durable local human approvals with explicit decisions and restart recovery.
 - Offline HTML trace inspection with search/event filters.
-- Ship native graphs and approvals with the 0.5 release.
+- Optional signed decisions and OIDC executor authentication.
 
 ## Next priorities
 
 1. Make fresh-clone local-model setup easier, with explicit downloads and hash verification.
 2. Improve diagnostics and examples for first-time authors and contributors.
 3. Evaluate model quality and authoring effort against reproducible baselines.
-4. Validate the 0.5 candidate on Linux/macOS and under sanitizers before release.
+4. Keep archived checkpoint and installer tests current across supported platforms.
 5. Evaluate authenticated review services and a live approval inbox as separate future work.
 
 ## Contribution ideas

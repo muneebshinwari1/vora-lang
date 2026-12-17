@@ -1,6 +1,6 @@
 # Governance
 
-Vora is currently a maintainer-led experimental open-source project. Muneeb
+Vora is a maintainer-led open-source project. Muneeb
 Shinwari is the repository maintainer and has final responsibility for scope,
 releases, security response, and merge decisions.
 
